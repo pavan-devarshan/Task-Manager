@@ -1,0 +1,168 @@
+PROJECT FOLDER STRUCTURE
+========================
+
+Assignment/
+│
+├── README.md                          # 📖 Main documentation (complete guide)
+├── QUICK_START.md                     # ⚡ Quick setup in 5-10 minutes
+├── POSTMAN_COLLECTION.json            # 🧪 API testing collection
+│
+├── backend/                           # 🔧 Node.js + Express Server
+│   ├── server.js                      # Express server entry point
+│   ├── package.json                   # Backend dependencies
+│   ├── .env.example                   # Environment template
+│   ├── .gitignore
+│   │
+│   ├── config/
+│   │   └── db.js                      # MongoDB connection setup
+│   │
+│   ├── middleware/
+│   │   └── authMiddleware.js          # JWT verification middleware
+│   │
+│   ├── models/
+│   │   ├── User.js                    # User schema with bcrypt hashing
+│   │   └── Task.js                    # Task schema
+│   │
+│   └── routes/
+│       ├── auth.js                    # /signup, /login endpoints
+│       ├── profile.js                 # /me (protected), update profile
+│       └── tasks.js                   # CRUD tasks (create, read, update, delete)
+│
+│
+└── frontend/                          # ⚛️  React.js Application
+    ├── package.json                   # Frontend dependencies
+    ├── .env.example                   # Environment template
+    ├── .gitignore
+    │
+    ├── public/
+    │   └── index.html                 # HTML template
+    │
+    └── src/
+        ├── App.js                     # Main app component with routes
+        ├── App.css
+        ├── index.js                   # React entry point
+        ├── index.css                  # Global styles
+        │
+        ├── api/
+        │   └── axiosConfig.js         # Axios instance with JWT interceptor
+        │
+        ├── components/
+        │   ├── PrivateRoute.js        # Protected route wrapper
+        │   └── TaskList.js            # Task list display component
+        │
+        ├── pages/
+        │   ├── Signup.js              # Signup page with validation
+        │   ├── Login.js               # Login page
+        │   └── Dashboard.js           # Main dashboard (create/edit/delete tasks)
+        │
+        └── styles/
+            ├── Auth.css               # Authentication pages styling
+            ├── Dashboard.css          # Dashboard layout & components
+            └── TaskList.css           # Task cards & list styling
+
+
+BACKEND FEATURES
+================
+✅ Authentication: Signup/Login with JWT tokens
+✅ Password Security: bcrypt hashing (10 rounds)
+✅ Protected Routes: JWT middleware verification
+✅ Database: MongoDB + Mongoose
+✅ User Profile: Get/Update profile info
+✅ Tasks CRUD: Create, Read, Update, Delete with filters
+✅ Search & Filters: By status, priority, title
+✅ User Isolation: Each user sees only their data
+✅ Error Handling: Proper HTTP status codes
+
+
+FRONTEND FEATURES
+=================
+✅ Authentication: Sign Up/Login forms with validation
+✅ Token Management: JWT stored in localStorage
+✅ Protected Routes: Dashboard only accessible when logged in
+✅ Dashboard: Main interface with profile & tasks
+✅ Task Management: Create, Edit, Delete tasks from UI
+✅ Search & Filters: Filter tasks by status/priority, search by title
+✅ Form Validation: Email format, password requirements
+✅ User Feedback: Loading states, error messages, success notifications
+✅ Responsive Design: Works on mobile, tablet, and desktop
+✅ State Management: React Hooks (useState, useEffect)
+
+
+KEY TECHNOLOGIES
+================
+Frontend:
+  - React.js 18.2+
+  - React Router v6 (routing)
+  - Axios (HTTP client)
+  - CSS3 (responsive styling)
+
+Backend:
+  - Node.js + Express.js
+  - MongoDB + Mongoose (database)
+  - bcrypt (password hashing)
+  - jsonwebtoken (JWT auth)
+  - CORS (cross-origin support)
+
+
+API ENDPOINTS SUMMARY
+====================
+
+Authentication:
+  POST   /api/v1/auth/signup              Create new user
+  POST   /api/v1/auth/login               Login & get JWT token
+
+Profile (Protected):
+  GET    /api/v1/profile/me               Get user profile
+  PUT    /api/v1/profile/me               Update user profile
+
+Tasks (Protected):
+  POST   /api/v1/tasks                    Create new task
+  GET    /api/v1/tasks                    Get all tasks (with filters)
+  GET    /api/v1/tasks/:id                Get single task
+  PUT    /api/v1/tasks/:id                Update task
+  DELETE /api/v1/tasks/:id                Delete task
+
+Query Parameters:
+  ?status=pending&priority=high&search=keyword
+
+
+QUICK COMMANDS
+==============
+
+Backend Setup:
+  cd backend
+  npm install
+  cp .env.example .env
+  npm start                  # Server on http://localhost:5000
+
+Frontend Setup:
+  cd frontend
+  npm install
+  cp .env.example .env
+  npm start                  # App on http://localhost:3000
+
+Development:
+  npm run dev               # With auto-reload (backend)
+  npm run build            # Build production (frontend)
+
+
+NEXT STEPS
+==========
+1. Read QUICK_START.md for immediate setup
+2. Configure .env files in both backend & frontend
+3. Start backend server: npm start (in backend folder)
+4. Start frontend app: npm start (in frontend folder)
+5. Test via browser at http://localhost:3000
+6. Use POSTMAN_COLLECTION.json for API testing
+7. Read README.md for complete documentation
+
+
+FILES REFERENCE
+===============
+• README.md → Full documentation with API details, deployment guide
+• QUICK_START.md → 5-10 minute setup guide with troubleshooting
+• POSTMAN_COLLECTION.json → Import for API testing in Postman
+• backend/.env.example → Copy to .env and configure
+• frontend/.env.example → Copy to .env and configure
+
+All components are fully functional and ready to use! 🚀
